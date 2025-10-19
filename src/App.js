@@ -1,82 +1,53 @@
 
-import React, { useState, useEffect } from "react";
-import ProfileCard from "./components/ProfileCard";
+import React, { useState } from "react";
 import "./App.css";
 
 function App() {
-  const [theme, setTheme] = useState("light");
-  const [search, setSearch] = useState("");
+  const [count, setCount] = useState(0);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [showData, setShowData] = useState(false);
 
-  const [profiles, setProfiles] = useState([
-    {
-      id: 1,
-      name: "Ali Khan",
-      bio: "Frontend Developer",
-      avatar: "https://i.pravatar.cc/150?img=3",
-      isFollowing: false,
-    },
-    {
-      id: 2,
-      name: "Sana Malik",
-      bio: "UI/UX Designer",
-      avatar: "https://i.pravatar.cc/150?img=5",
-      isFollowing: false,
-    },
-    {
-      id: 3,
-      name: "Ahmed Raza",
-      bio: "Backend Developer",
-      avatar: "https://i.pravatar.cc/150?img=8",
-      isFollowing: false,
-    },
-  ]);
-
-  // change follow/unfollow
-  const handleFollow = (id) => {
-    setProfiles(
-      profiles.map((p) =>
-        p.id === id ? { ...p, isFollowing: !p.isFollowing } : p
-      )
-    );
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setShowData(true);
   };
 
-  // log changes
-  useEffect(() => {
-    console.log("Follow changes:", profiles);
-  }, [profiles]);
-
-  // search users
-  const filteredProfiles = profiles.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase())
-  );
-
   return (
-    <div className={`app ${theme}`}>
-      <h1>Profile Card App</h1>
+    <div className="main">
 
-      <div className="controls">
-        <input
-          type="text"
-          placeholder="Search user..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
-        <button onClick={() => setTheme(theme === "light" ? "dark" : "light")}>
-          Change Theme
-        </button>
+      <div className="section">
+        <h2>Counter</h2>
+        <p>Count: {count}</p>
+        <button onClick={() => setCount(count + 1)}>Increase</button>
+        <button onClick={() => setCount(count - 1)}>Decrease</button>
+        <button onClick={() => setCount(0)}>Reset</button>
       </div>
 
-      <div className="card-container">
-        {filteredProfiles.map((profile) => (
-          <ProfileCard
-            key={profile.id}
-            name={profile.name}
-            bio={profile.bio}
-            avatar={profile.avatar}
-            isFollowing={profile.isFollowing}
-            onFollow={() => handleFollow(profile.id)}
-          />
-        ))}
+      <div className="section">
+        <h2>Form Handling</h2>
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            placeholder="Enter Name"
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+          /><br />
+          <input
+            type="email"
+            placeholder="Enter Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+          /><br />
+          <button type="submit">Submit</button>
+        </form>
+
+        {showData && (
+          <div className="output">
+            <p><b>Name:</b> {name}</p>
+            <p><b>Email:</b> {email}</p>
+          </div>
+        )}
       </div>
     </div>
   );
