@@ -1,54 +1,30 @@
-
 import React, { useState } from "react";
-import "./App.css";
+import Button from "./components/Button/Button";
+import Card from "./components/Card/Card";
+import Modal from "./components/Modal/Modal";
+import avatar from "./components/img/img_avatar2.png";
 
 function App() {
-  const [count, setCount] = useState(0);
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [showData, setShowData] = useState(false);
-
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    setShowData(true);
-  };
+  const [open, setOpen] = useState(false);
 
   return (
-    <div className="main">
+    <div style={{ padding: "40px", textAlign: "center" }}>
+      <h1>React Components Library</h1>
 
-      <div className="section">
-        <h2>Counter</h2>
-        <p>Count: {count}</p>
-        <button onClick={() => setCount(count + 1)}>Increase</button>
-        <button onClick={() => setCount(count - 1)}>Decrease</button>
-        <button onClick={() => setCount(0)}>Reset</button>
+      <Button label="Open Modal" onClick={() => setOpen(true)} />
+      <Button label="Delete" type="danger" />
+
+      <div style={{ display: "flex", justifyContent: "center", marginTop: "30px" }}>
+        <Card
+          title="Profile Card"
+          description="This is a reusable Card component with an image."
+          image={avatar}
+        />
       </div>
 
-      <div className="section">
-        <h2>Form Handling</h2>
-        <form onSubmit={handleSubmit}>
-          <input
-            type="text"
-            placeholder="Enter Name"
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-          /><br />
-          <input
-            type="email"
-            placeholder="Enter Email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          /><br />
-          <button type="submit">Submit</button>
-        </form>
-
-        {showData && (
-          <div className="output">
-            <p><b>Name:</b> {name}</p>
-            <p><b>Email:</b> {email}</p>
-          </div>
-        )}
-      </div>
+      <Modal isOpen={open} onClose={() => setOpen(false)} title="Modal">
+        <p>This is a reusable modal component.</p>
+      </Modal>
     </div>
   );
 }
